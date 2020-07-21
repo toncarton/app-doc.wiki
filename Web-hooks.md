@@ -8,6 +8,12 @@ You will find this key on your dashboard
 
 
 ## 2. Authenticate
+| header | usage |
+|-----|-----|
+|X-API-KEY| your account API key |
+
+
+We will use the `auth` to test if our credential is working, if the API respond with the name of your account, your are good to go !
 
 ```bash
 curl -i -H "X-API-KEY: API_KEY" https://api2.toncarton.com/hooks/zapiers/auth
