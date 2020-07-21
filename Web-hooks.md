@@ -3,12 +3,14 @@
 ## 1. Get the toncarton API key
 You will find this key on your dashboard 
 
-[pic of the dashboard with the key]
+<img width="480" alt="Screenshot 2020-07-21 at 13 02 27" src="https://user-images.githubusercontent.com/1662759/88047881-9b363800-cb52-11ea-8c22-9c36af0e1233.png">
+
+
 
 ## 2. Authenticate
 
 ```bash
- curl -i -H "X-API-KEY: API_KEY" https://api2.toncarton.com/hooks/zapiers/auth
+curl -i -H "X-API-KEY: API_KEY" https://api2.toncarton.com/hooks/zapiers/auth
 
 HTTP/1.1 200 OK
 Server: Cowboy
@@ -33,11 +35,18 @@ To use webhooks, your application should subscribe to a travel event by providin
 When the event is met, toncarton will use this URL to post the content of the event
 
 ## 1. Subscribe to an event
-URL: `https://api2.toncarton.com/hooks/zapiers/subscribe`
-METHOD: `POST`
-PARAMS: `url`:  The callback URL, this should be your endpoint
-        `type`: The travel event type your interested in ( see travel events for more information )
- 
+
+|URL| `https://api2.toncarton.com/hooks/zapiers/subscribe`|
+|----|-----|
+|METHOD| `POST`|
+
+PARAMS:
+
+| parms| usage|
+|------|------|
+|`url`|  The callback URL, this should be your endpoint|
+|`type`| The travel event type your interested in ( see travel events for more information )|
+
 
 
 ```bash
@@ -63,9 +72,11 @@ Now, when any travel is terminated by a driver, you will receive on your endpoin
 You should save the hook ID in your database to be able to unsubscribe later.
 
 
-## 2. Unsubscribe to an event
-URL: `https://api2.toncarton.com/hooks/zapiers/unsubscribe/HOOK_ID`
-METHOD: DELETE
+## 2. Unsubscribe from an event
+
+|URL| `https://api2.toncarton.com/hooks/zapiers/unsubscribe/HOOK_ID`|
+|---|---|
+|METHOD| `DELETE`|
 
 ```bash
 curl -XDELETE -i -H "X-API-KEY: API_KEY" https://api2.toncarton.com/hooks/zapiers/unsubscribe/87
@@ -83,14 +94,15 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 Transfer-Encoding: chunked
 Via: 1.1 vegur
 
-{"success":true}%
+{"success":true}
 ```
 
 # Fetch sample to analyze the data sent to your server
 You can fetch data example from toncarton for each `event type` to understand the data structure
 
-URL: `https://api2.toncarton.com/hooks/zapiers/sample?type=TRAVEL_EVENT`
-METHOD: GET
+|URL| `https://api2.toncarton.com/hooks/zapiers/sample?type=TRAVEL_EVENT`|
+|---|--|
+|METHOD| `GET`|
 
 ```
 curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sample?type=travel_accepted" | jq '.'
