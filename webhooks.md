@@ -63,7 +63,7 @@ Now, when any travel is terminated by a driver, you will receive on your endpoin
 You should save the hook ID in your database to be able to unsubscribe later.
 
 
-## 1. Unsubscribe to an event
+## 2. Unsubscribe to an event
 URL: `https://api2.toncarton.com/hooks/zapiers/unsubscribe/HOOK_ID`
 METHOD: DELETE
 
