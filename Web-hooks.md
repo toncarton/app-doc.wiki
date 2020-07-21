@@ -262,3 +262,13 @@ curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sam
   }
 }
 ```
+
+# Travel Data event 
+
+* travel_edited
+* travel_accepted
+* travel_assigned
+* travel_created
+* travel_tracked
+* travel_terminated
+* travel_canceled
