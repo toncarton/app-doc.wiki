@@ -55,6 +55,18 @@ PARAMS:
 
 
 
+### Travel event types 
+| event name     | description |
+|------------------|-----  |
+| travel_edited | when travel is edited |
+| travel_accepted | when travel is accepted by a driver |
+| travel_assigned | when travel is assigned to a driver |
+| travel_created | when travel is created |
+| travel_tracked | when travel is started by the driver |
+| travel_terminated | when travel is terminated |
+| travel_canceled | when travel is canceled |
+| travel_attachment | when driver attach delivery proofs to the travel |
+
 ```bash
 curl -XPOST -i -H "X-API-KEY: API_KEY" --data "url=http://server.com/events&type=travel_terminated" https://api2.toncarton.com/hooks/zapiers/subscribe
 HTTP/1.1 200 OK
@@ -131,8 +143,8 @@ curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sam
   "tracked": false,
   "name": "Transport",
   "token": "11bb2d04579f5c49",
-  "tracking_url": "http://localhost:3000/web/travels/12/tracking?token=token",
-  "public_url": "http://localhost:3000/dashboard/companies/public/travels/12?token=token",
+  "tracking_url": "https://pro.toncarton.com/web/travels/12/tracking?token=token",
+  "public_url": "https://pro.toncarton.com/dashboard/companies/public/travels/12?token=token",
   "company_name": "client joyeux",
   "items": [
     {
@@ -197,15 +209,15 @@ curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sam
           "type_name": "notes",
           "data": {
             "text": "livraison OK",
-            "address_complete": "16Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France"
+            "address_complete": "16 Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France"
           },
           "file_urls": []
         },
         {
           "type_name": "photos",
           "data": {
-            "address_label": "domicile chakib",
-            "address_complete": "15Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France"
+            "address_label": "domicile",
+            "address_complete": "16 Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France"
           },
           "file_urls": [
             "http://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCZz09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--33b78b74a6f86934c484db8ad910e31db6f97fc8/Screenshot%202020-09-29%20at%2016.36.31.png",
@@ -222,7 +234,7 @@ curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sam
             "signature_base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAACWCAYAAAD32pUcAAADpklEQVR4Xu3TAQEAAAjCMO1f2h5+NmDIjiNA4L3Avk8oIAECY+iegEBAwNADJYtIwND9AIGAgKEHShaRgKH7AQIBAUMPlCwiAUP3AwQCAoYeKFlEAobuBwgEBAw9ULKIBAzdDxAICBh6oGQRCRi6HyAQEDD0QMkiEjB0P0AgIGDogZJFJGDofoBAQMDQAyWLSMDQ/QCBgIChB0oWkYCh+wECAQFDD5QsIgFD9wMEAgKGHihZRAKG7gcIBAQMPVCyiAQM3Q8QCAgYeqBkEQkYuh8gEBAw9EDJIhIwdD9AICBg6IGSRSRg6H6AQEDA0AMli0jA0P0AgYCAoQdKFpGAofsBAgEBQw+ULCIBQ/cDBAIChh4oWUQChu4HCAQEDD1QsogEDN0PEAgIGHqgZBEJGLofIBAQMPRAySISMHQ/QCAgYOiBkkUkYOh+gEBAwNADJYtIwND9AIGAgKEHShaRgKH7AQIBAUMPlCwiAUP3AwQCAoYeKFlEAobuBwgEBAw9ULKIBAzdDxAICBh6oGQRCRi6HyAQEDD0QMkiEjB0P0AgIGDogZJFJGDofoBAQMDQAyWLSMDQ/QCBgIChB0oWkYCh+wECAQFDD5QsIgFD9wMEAgKGHihZRAKG7gcIBAQMPVCyiAQM3Q8QCAgYeqBkEQkYuh8gEBAw9EDJIhIwdD9AICBg6IGSRSRg6H6AQEDA0AMli0jA0P0AgYCAoQdKFpGAofsBAgEBQw+ULCIBQ/cDBAIChh4oWUQChu4HCAQEDD1QsogEDN0PEAgIGHqgZBEJGLofIBAQMPRAySISMHQ/QCAgYOiBkkUkYOh+gEBAwNADJYtIwND9AIGAgKEHShaRgKH7AQIBAUMPlCwiAUP3AwQCAoYeKFlEAobuBwgEBAw9ULKIBAzdDxAICBh6oGQRCRi6HyAQEDD0QMkiEjB0P0AgIGDogZJFJGDofoBAQMDQAyWLSMDQ/QCBgIChB0oWkYCh+wECAQFDD5QsIgFD9wMEAgKGHihZRAKG7gcIBAQMPVCyiAQM3Q8QCAgYeqBkEQkYuh8gEBAw9EDJIhIwdD9AICBg6IGSRSRg6H6AQEDA0AMli0jA0P0AgYCAoQdKFpGAofsBAgEBQw+ULCIBQ/cDBAIChh4oWUQChu4HCAQEDD1QsogEDN0PEAgIGHqgZBEJGLofIBAQMPRAySISMHQ/QCAgYOiBkkUkYOh+gEBAwNADJYtIwND9AIGAgKEHShaRwAFPTACXYqgWDAAAAABJRU5ErkJggg=="
           },
           "file_urls": [
-            "http://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBJQT09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--7ad364adeda2c264e7e9dca29a6b5fe524c17193/signature_customer"
+            "https://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBJQT09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--7ad364adeda2c264e7e9dca29a6b5fe524c17193/signature_customer"
           ]
         }
       ],
@@ -268,14 +280,3 @@ curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sam
 }
 
 ```
-
-# Travel Data event 
-
-* travel_edited
-* travel_accepted
-* travel_assigned
-* travel_created
-* travel_tracked
-* travel_terminated
-* travel_canceled
-* travel_attachment
