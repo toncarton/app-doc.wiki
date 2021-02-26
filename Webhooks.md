@@ -110,175 +110,163 @@ You can fetch data example from toncarton for each `event type` to understand th
 |---|--|
 |METHOD| `GET`|
 
+```bash
+curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sample?type=travel_attachment" | jq '.'
 ```
-curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sample?type=travel_accepted" | jq '.'
 
+```json
 {
-  "id": 11327,
-  "state": "reserved",
-  "truck_capacity_needed": 15,
-  "distance_transportation": 1934,
-  "duration_handling": 0,
-  "price_transportation_ht": 7417,
-  "price_handling_ht": 0,
-  "total_price_ht": 7417,
-  "persons_needed": 0,
-  "beginning_date": "2020-07-25T15:00:00.000+02:00",
-  "ending_date": "2020-07-25T15:00:00.000+02:00",
-  "additional_notes": "\n\n###\n# ÉTAPE 1 : 6 Rue Olivier Métra, Paris, France\n###\n\nAppartement se situant au premier étage\n===\n\n\n\n\n###\n# ÉTAPE 2 : 60 Rue des Cascades, Paris, France\n###\n\nAppartement se situation au RDC\n===\n\n",
+  "id": 12,
+  "state": "pending",
+  "truck_capacity_needed": 1,
+  "distance_transportation": 21538,
+  "duration_handling": 3780,
+  "price_transportation_ht": 3667,
+  "price_handling_ht": 1583,
+  "total_price_ht": 5250,
+  "persons_needed": 1,
+  "beginning_date": "2020-07-19T02:00:00.000+02:00",
+  "ending_date": "2020-07-19T03:00:00.567+02:00",
+  "additional_notes": "\r\n",
   "tracked": false,
   "name": "Transport",
-  "token": "token",
-  "tracking_url": "https://pro.toncarton.com/web/travels/11327/tracking?token=token",
-  "public_url": "https://pro.toncarton.com/dashboard/companies/public/travels/11327?token=token",
-  "company_name": "toncarton",
+  "token": "11bb2d04579f5c49",
+  "tracking_url": "http://localhost:3000/web/travels/12/tracking?token=token",
+  "public_url": "http://localhost:3000/dashboard/companies/public/travels/12?token=token",
+  "company_name": "client joyeux",
   "items": [
     {
-      "id": 6,
-      "name": "Lit simple",
-      "quantity": 1
-    },
-    {
-      "id": 147,
-      "name": "Fauteuil petit",
-      "quantity": 1
-    },
-    {
       "id": 1,
-      "name": "Table 2 personnes",
-      "quantity": 1
-    },
-    {
-      "id": 95,
-      "name": "Machine à laver",
-      "quantity": 1
-    },
-    {
-      "id": 21,
-      "name": "Table basse",
-      "quantity": 3
-    },
-    {
-      "id": 129,
-      "name": "Armoire basse",
-      "quantity": 1
-    },
-    {
-      "id": 131,
-      "name": "Bibliothèque petite",
-      "quantity": 1
-    },
-    {
-      "id": 7,
-      "name": "Chaise simple",
-      "quantity": 2
-    },
-    {
-      "id": 9,
-      "name": "Carton standard < 5 kg  ",
-      "quantity": 15
-    },
-    {
-      "id": 58,
-      "name": "Valise",
-      "quantity": 1
-    },
-    {
-      "id": 65,
-      "name": "Plante grande",
-      "quantity": 1
-    },
-    {
-      "id": 63,
-      "name": "Plante petite",
-      "quantity": 2
-    },
-    {
-      "id": 31,
-      "name": "Four",
-      "quantity": 1
-    },
-    {
-      "id": 175,
-      "name": "Télévision petite",
-      "quantity": 1
-    },
-    {
-      "id": 151,
-      "name": "Lampe grande",
-      "quantity": 1
-    },
-    {
-      "id": 51,
-      "name": "Tableau moyen",
-      "quantity": 1
-    },
-    {
-      "id": 109,
-      "name": "Guitare",
-      "quantity": 1
-    },
-    {
-      "id": 164,
-      "name": "Poubelle grande",
-      "quantity": 1
-    },
-    {
-      "id": 166,
-      "name": "Frigo Réfrigérateur petit",
+      "name": "carton",
       "quantity": 1
     }
   ],
   "customer": {
-    "id": 20686,
-    "name": "john doe",
-    "phone_number": "06--------",
-    "phone_number_formatted": "+336-------",
-    "email": "------@yahoo.fr"
+    "id": 37,
+    "name": "chakib",
+    "phone_number": "0677112212",
+    "phone_number_formatted": "+33677112212",
+    "email": "toto@toncarton.com"
   },
   "addresses": [
     {
-      "id": 58744,
-      "address_complete": "6 Rue Olivier Métra, Paris, France, 75020",
+      "address_complete": "12 Rue de Rivoli, 75004 Paris, France",
       "locality": "Paris",
-      "postal_code": 75020,
-      "country": "FR",
-      "lat": 48.8718745,
-      "lng": 2.3953245,
+      "postal_code": 75004,
+      "country": null,
+      "lat": 48.8556174,
+      "lng": 2.3600226,
       "floor_nb": -1,
-      "stairs_small": null,
       "elevator_presence": false,
-      "elevator_small": null,
-      "step": 0
+      "step": 0,
+      "insight_data": null,
+      "label": "",
+      "notes": null,
+      "timewindow_earliest": null,
+      "timewindow_latest": null,
+      "attachments": [
+        {
+          "type_name": "notes",
+          "data": {
+            "text": "RAS",
+            "address_label": "",
+            "address_complete": "12 Rue de Rivoli, 75004 Paris, France"
+          },
+          "file_urls": []
+        }
+      ],
+      "contacts": []
     },
     {
-      "id": 58745,
-      "address_complete": "60 Rue des Cascades, Paris, France, 75020",
-      "locality": "Paris",
-      "postal_code": 75020,
-      "country": "FR",
-      "lat": 48.8722916,
-      "lng": 2.3904687,
-      "floor_nb": -1,
-      "stairs_small": null,
+      "address_complete": "16 Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France",
+      "locality": "Saint-Maur-des-Fossés",
+      "postal_code": 94100,
+      "country": null,
+      "lat": 48.8102917,
+      "lng": 2.470913,
+      "floor_nb": 1,
       "elevator_presence": false,
-      "elevator_small": null,
-      "step": 1
+      "step": 1,
+      "insight_data": null,
+      "label": "domicile",
+      "notes": "",
+      "timewindow_earliest": null,
+      "timewindow_latest": null,
+      "attachments": [
+        {
+          "type_name": "notes",
+          "data": {
+            "text": "livraison OK",
+            "address_complete": "16Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France"
+          },
+          "file_urls": []
+        },
+        {
+          "type_name": "photos",
+          "data": {
+            "address_label": "domicile chakib",
+            "address_complete": "15Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France"
+          },
+          "file_urls": [
+            "http://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCZz09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--33b78b74a6f86934c484db8ad910e31db6f97fc8/Screenshot%202020-09-29%20at%2016.36.31.png",
+            "http://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCdz09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--fd46a1c9018929577bb6fd36708e2a778cdf7be2/Screenshot%202020-09-29%20at%2016.36.31.png",
+            "http://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBGdz09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--472ab1dc88a74c72253a29d0165f10cce5357fa4/699C5E3C-29DD-429B-88F4-204B18696F14.png"
+          ]
+        },
+        {
+          "type_name": "signature",
+          "data": {
+            "address_label": "domicile",
+            "customer_name": "",
+            "address_complete": "15Boulevard Maurice Berteaux, 94100 Saint-Maur-des-Fossés, France",
+            "signature_base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAACWCAYAAAD32pUcAAADpklEQVR4Xu3TAQEAAAjCMO1f2h5+NmDIjiNA4L3Avk8oIAECY+iegEBAwNADJYtIwND9AIGAgKEHShaRgKH7AQIBAUMPlCwiAUP3AwQCAoYeKFlEAobuBwgEBAw9ULKIBAzdDxAICBh6oGQRCRi6HyAQEDD0QMkiEjB0P0AgIGDogZJFJGDofoBAQMDQAyWLSMDQ/QCBgIChB0oWkYCh+wECAQFDD5QsIgFD9wMEAgKGHihZRAKG7gcIBAQMPVCyiAQM3Q8QCAgYeqBkEQkYuh8gEBAw9EDJIhIwdD9AICBg6IGSRSRg6H6AQEDA0AMli0jA0P0AgYCAoQdKFpGAofsBAgEBQw+ULCIBQ/cDBAIChh4oWUQChu4HCAQEDD1QsogEDN0PEAgIGHqgZBEJGLofIBAQMPRAySISMHQ/QCAgYOiBkkUkYOh+gEBAwNADJYtIwND9AIGAgKEHShaRgKH7AQIBAUMPlCwiAUP3AwQCAoYeKFlEAobuBwgEBAw9ULKIBAzdDxAICBh6oGQRCRi6HyAQEDD0QMkiEjB0P0AgIGDogZJFJGDofoBAQMDQAyWLSMDQ/QCBgIChB0oWkYCh+wECAQFDD5QsIgFD9wMEAgKGHihZRAKG7gcIBAQMPVCyiAQM3Q8QCAgYeqBkEQkYuh8gEBAw9EDJIhIwdD9AICBg6IGSRSRg6H6AQEDA0AMli0jA0P0AgYCAoQdKFpGAofsBAgEBQw+ULCIBQ/cDBAIChh4oWUQChu4HCAQEDD1QsogEDN0PEAgIGHqgZBEJGLofIBAQMPRAySISMHQ/QCAgYOiBkkUkYOh+gEBAwNADJYtIwND9AIGAgKEHShaRgKH7AQIBAUMPlCwiAUP3AwQCAoYeKFlEAobuBwgEBAw9ULKIBAzdDxAICBh6oGQRCRi6HyAQEDD0QMkiEjB0P0AgIGDogZJFJGDofoBAQMDQAyWLSMDQ/QCBgIChB0oWkYCh+wECAQFDD5QsIgFD9wMEAgKGHihZRAKG7gcIBAQMPVCyiAQM3Q8QCAgYeqBkEQkYuh8gEBAw9EDJIhIwdD9AICBg6IGSRSRg6H6AQEDA0AMli0jA0P0AgYCAoQdKFpGAofsBAgEBQw+ULCIBQ/cDBAIChh4oWUQChu4HCAQEDD1QsogEDN0PEAgIGHqgZBEJGLofIBAQMPRAySISMHQ/QCAgYOiBkkUkYOh+gEBAwNADJYtIwND9AIGAgKEHShaRwAFPTACXYqgWDAAAAABJRU5ErkJggg=="
+          },
+          "file_urls": [
+            "http://pro.toncarton.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBJQT09IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--7ad364adeda2c264e7e9dca29a6b5fe524c17193/signature_customer"
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "id": 75,
+          "name": "Audrey",
+          "email": "",
+          "phone_number": "0512223311",
+          "travel_id": 12,
+          "created_at": "2020-07-20T18:50:28.578+02:00",
+          "updated_at": "2020-10-04T22:28:58.276+02:00",
+          "label": "Étape 2",
+          "trackable": false,
+          "step": 1,
+          "notify": true
+        }
+      ]
     }
   ],
-  "contacts": [],
   "event": {
-    "name": "accepted",
+    "name": "attachment",
     "data": {
-      "driver_id": 236,
-      "driver_name": "Mostefa",
-      "driver_email": "moha@gmail.com",
-      "driver_phone": "06-------",
-      "registration_number": "AF ---- AS ",
-      "driver_phone_formatted": "+336-------"
+      "address": "12 Rue de Rivoli, 75004 Paris, France",
+      "driver_id": 2,
+      "driver_name": "driver4",
+      "driver_email": "driver4@drive.com",
+      "driver_phone": "0811223344",
+      "address_label": "",
+      "attachment_id": 12,
+      "driver_phone_formatted": "+33811223344"
+    },
+    "attachment": {
+      "type_name": "notes",
+      "data": {
+        "text": "RAS",
+        "address_label": "",
+        "address_complete": "12 Rue de Rivoli, 75004 Paris, France"
+      },
+      "file_urls": []
     }
   }
 }
+
 ```
 
 # Travel Data event 
@@ -290,3 +278,4 @@ curl -XGET -H "X-API-KEY: API_KEY" "https://api2.toncarton.com/hooks/zapiers/sam
 * travel_tracked
 * travel_terminated
 * travel_canceled
+* travel_attachment
