@@ -66,6 +66,9 @@ PARAMS:
 | travel_terminated | when travel is terminated |
 | travel_canceled | when travel is canceled |
 | travel_attachment | when driver attach delivery proofs to the travel |
+| travel_step_started | when driver start a step that belongs to the travel |
+| travel_step_terminated | when driver terminates a step that belongs to the travel |
+| travel_driver_location | when driver emit a GPS location |
 
 ```bash
 curl -XPOST -i -H "X-API-KEY: API_KEY" --data "url=http://server.com/events&type=travel_terminated" https://api2.toncarton.com/hooks/zapiers/subscribe
