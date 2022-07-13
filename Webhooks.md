@@ -69,6 +69,7 @@ PARAMS:
 | travel_step_started | when driver start a step that belongs to the travel |
 | travel_step_terminated | when driver terminates a step that belongs to the travel |
 | travel_driver_location | when driver emit a GPS location |
+| iot_message | when a sensor message is collected |
 
 ```bash
 curl -XPOST -i -H "X-API-KEY: API_KEY" --data "url=http://server.com/events&type=travel_terminated" https://api2.toncarton.com/hooks/zapiers/subscribe
