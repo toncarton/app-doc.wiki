@@ -40,20 +40,9 @@ Via: 1.1 vegur
 To use webhooks, your application should subscribe to a travel event by providing a URL callback.
 When the event is met, toncarton will use this URL to post the content of the event
 
-## 1. Subscribe to an event
-
-|URL| `https://api2.toncarton.com/hooks/zapiers/subscribe`|
-|----|-----|
-|METHOD| `POST`|
-
-PARAMS:
-
-| parms| usage|
-|------|------|
-|`url`|  The callback URL, this should be your endpoint|
-|`type`| The travel event type your interested in ( see travel events for more information )|
 
 
+## Events
 
 ### Travel event types 
 | event name     | description |
@@ -70,6 +59,33 @@ PARAMS:
 | travel_step_terminated | when driver terminates a step that belongs to the travel |
 | travel_driver_location | when driver emit a GPS location |
 | iot_message | when a sensor message is collected |
+
+### Order event types 
+| event name     | description |
+|------------------|-----  |
+| order_created | when order is created |
+| order_edited | when order is edited |
+| order_published | when order is confirmed |
+| order_planned | when orded is planned (attached to a route) |
+| order_unplanned | when order is unplanned |
+| order_on_delivery | when order is it's way to be delivered (the attached route started) |
+| order_delivered | when order is delivered |
+| order_canceled | when order is canceled |
+| order_dispatching | when order exits a location / warehouse |
+| order_receiving | when order is received on a location / warehouse |
+
+## 1. Subscribe to an event
+
+|URL| `https://api2.toncarton.com/hooks/zapiers/subscribe`|
+|----|-----|
+|METHOD| `POST`|
+
+PARAMS:
+
+| parms| usage|
+|------|------|
+|`url`|  The callback URL, this should be your endpoint|
+|`type`| The travel event type your interested in ( see travel events for more information )|
 
 ```bash
 curl -XPOST -i -H "X-API-KEY: API_KEY" --data "url=http://server.com/events&type=travel_terminated" https://api2.toncarton.com/hooks/zapiers/subscribe
