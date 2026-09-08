@@ -69,8 +69,11 @@ When the event is met, toncarton will use this URL to post the content of the ev
 | order_planned | when orded is planned (attached to a route) |
 | order_unplanned | when order is unplanned |
 | order_on_delivery | when order is it's way to be delivered (the attached route started) |
-| order_delivered | when order is delivered |
-| order_canceled | when order is canceled |
+| order_step_started | when order delivery step started ( driver is heading to the order location ) |
+| order_step_terminated | when the order delivery step is terminated ( driver has completed the order, usually contains all proofs of delivery) |
+| order_delivered | when order delivery succeeds |
+| order_failed | when order delivery failed |
+| order_canceled | when the order is canceled |
 | order_dispatching | when order exits a location / warehouse |
 | order_receiving | when order is received on a location / warehouse |
 
